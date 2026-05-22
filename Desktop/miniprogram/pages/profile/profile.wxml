@@ -1,0 +1,56 @@
+<!-- 我的 -->
+<view class="page">
+  <view class="title-bar">
+    <image class="title-icon" src="/images/user.png" mode="aspectFit" />
+    <text class="title-text">我的</text>
+    <text class="title-sub">血压管理记录与参考</text>
+  </view>
+
+  <!-- 血压分级速查 -->
+  <view class="card">
+    <text class="section-title">诊室血压分级速查</text>
+    <view class="classify-table">
+      <view class="classify-row classify-header">
+        <text class="cl-label">分类</text>
+        <text class="cl-sbp">收缩压</text>
+        <text class="cl-dbp">舒张压</text>
+      </view>
+      <view class="classify-row {{item.grade.indexOf('grade') >= 0 ? 'warn-row' : ''}}" wx:for="{{bpClassification}}" wx:key="grade">
+        <text class="cl-label">{{item.label}}</text>
+        <text class="cl-sbp">{{item.sbp}}</text>
+        <text class="cl-dbp">{{item.dbp}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 血压记录历史 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="section-title">血压记录</text>
+      <text class="clear-btn" wx:if="{{bpRecords.length > 0}}" bindtap="clearAll">清空全部</text>
+    </view>
+
+    <view class="record-list" wx:if="{{bpRecords.length > 0}}">
+      <view class="record-item" wx:for="{{bpRecords}}" wx:key="id">
+        <view class="record-left">
+          <text class="record-value">{{item.sbp}}/{{item.dbp}}</text>
+          <text class="record-unit">mmHg</text>
+        </view>
+        <view class="record-right">
+          <text class="record-date">{{item.date}} {{item.time}}</text>
+          <view class="record-delete" data-id="{{item.id}}" bindtap="deleteRecord">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-records" wx:else>
+      <text>暂无记录，前往首页记录血压</text>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text>高血压知识库 V3.0 · 基于《中国高血压防治指南（2024）》· 本小程序仅供健康管理参考</text>
+  </view>
+</view>

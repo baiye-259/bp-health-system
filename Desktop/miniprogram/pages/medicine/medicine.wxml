@@ -1,0 +1,137 @@
+<!-- 用药安全助手 -->
+<view class="page">
+  <view class="title-bar">
+    <image class="title-icon" src="/images/pill.png" mode="aspectFit" />
+    <text class="title-text">用药安全助手</text>
+    <text class="title-sub">基于指南的用药禁忌筛查与推荐</text>
+  </view>
+
+  <!-- 快-速预设 -->
+  <view class="preset-bar">
+    <text class="preset-label">场景：</text>
+    <view class="preset-btn" data-preset="normal" bindtap="usePreset"><text>无禁忌</text></view>
+    <view class="preset-btn" data-preset="gout" bindtap="usePreset"><text>痛风</text></view>
+    <view class="preset-btn" data-preset="pregnancy" bindtap="usePreset"><text>妊娠</text></view>
+    <view class="preset-btn" data-preset="asthma" bindtap="usePreset"><text>哮喘+低钾</text></view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="card form-card">
+    <text class="section-title">基本参数</text>
+    <view class="bp-input-row">
+      <view class="bp-input-group">
+        <text class="bp-input-label">收缩压</text>
+        <view class="bp-input-wrap">
+          <input class="bp-input" type="number" placeholder="160" value="{{sbp}}" bindinput="onInputSbp" />
+          <text class="bp-input-unit">mmHg</text>
+        </view>
+      </view>
+      <view class="bp-input-group">
+        <text class="bp-input-label">舒张压</text>
+        <view class="bp-input-wrap">
+          <input class="bp-input" type="number" placeholder="95" value="{{dbp}}" bindinput="onInputDbp" />
+          <text class="bp-input-unit">mmHg</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="field-line">
+      <text class="field-label">血肌酐 (Scr)</text>
+      <input class="field-input" type="digit" placeholder="μmol/L" value="{{scr}}" bindinput="onInputScr" />
+    </view>
+    <view class="field-line">
+      <text class="field-label">血钾 (K⁺)</text>
+      <input class="field-input" type="digit" placeholder="mmol/L" value="{{potassium}}" bindinput="onInputPotassium" />
+    </view>
+    <view class="field-line">
+      <text class="field-label">年龄</text>
+      <input class="field-input" type="number" placeholder="岁" value="{{age}}" bindinput="onInputAge" />
+    </view>
+
+    <text class="section-title sub-title">临床状况（点击切换）</text>
+    <view class="toggle-group">
+      <view class="toggle-item {{gout ? 'toggle-on toggle-danger' : ''}}" data-key="gout" bindtap="toggle">
+        <text>痛风</text>
+      </view>
+      <view class="toggle-item {{pregnancy ? 'toggle-on toggle-danger' : ''}}" data-key="pregnancy" bindtap="toggle">
+        <text>妊娠</text>
+      </view>
+      <view class="toggle-item {{bilateralRas ? 'toggle-on toggle-danger' : ''}}" data-key="bilateralRas" bindtap="toggle">
+        <text>双侧肾动脉狭窄</text>
+      </view>
+      <view class="toggle-item {{asthma ? 'toggle-on toggle-warn' : ''}}" data-key="asthma" bindtap="toggle">
+        <text>哮喘</text>
+      </view>
+      <view class="toggle-item {{bradycardia ? 'toggle-on toggle-warn' : ''}}" data-key="bradycardia" bindtap="toggle">
+        <text>心动过缓</text>
+      </view>
+      <view class="toggle-item {{diabetes ? 'toggle-on toggle-info' : ''}}" data-key="diabetes" bindtap="toggle">
+        <text>糖尿病</text>
+      </view>
+      <view class="toggle-item {{heartFailure ? 'toggle-on toggle-info' : ''}}" data-key="heartFailure" bindtap="toggle">
+        <text>心衰</text>
+      </view>
+      <view class="toggle-item {{coronaryDisease ? 'toggle-on toggle-info' : ''}}" data-key="coronaryDisease" bindtap="toggle">
+        <text>冠心病</text>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="doDecision">药物决策</button>
+    <button class="btn-reset" bindtap="reset" wx:if="{{showResult}}">重置</button>
+  </view>
+
+  <!-- 结果 -->
+  <view wx:if="{{showResult && result}}">
+    <!-- 推荐方案 -->
+    <view class="card result-section-title">
+      <text class="section-title">推荐方案</text>
+      <text class="strategy-text">{{result.combinationStrategy}}</text>
+    </view>
+
+    <view class="drug-list">
+      <view class="drug-card" wx:for="{{result.recommended}}" wx:key="drug">
+        <view class="drug-header">
+          <text class="drug-class">{{item.class}}</text>
+          <text class="drug-name">{{item.drug}}</text>
+        </view>
+        <text class="drug-dose">{{item.dose}}</text>
+        <text class="drug-note">{{item.note}}</text>
+      </view>
+    </view>
+
+    <!-- 禁忌 -->
+    <view class="card warn-card" wx:if="{{result.contraindicated[0] !== '无绝对禁忌'}}">
+      <text class="warn-title">⚠ 禁忌提示</text>
+      <view class="warn-item" wx:for="{{result.contraindicated}}" wx:key="*this">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 慎用 -->
+    <view class="card caution-card" wx:if="{{result.cautions.length > 0}}">
+      <text class="caution-title">⚠ 需谨慎</text>
+      <view class="caution-item" wx:for="{{result.cautions}}" wx:key="*this">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 警告 -->
+    <view class="card warn-card" wx:if="{{result.warnings.length > 0}}">
+      <text class="warn-title">📋 临床提示</text>
+      <view class="warn-item" wx:for="{{result.warnings}}" wx:key="*this">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- eGFR -->
+    <view class="card" wx:if="{{result.egfr}}">
+      <text class="section-title">肾功能评估</text>
+      <text class="egfr-value">估算 eGFR ≈ {{result.egfr}} ml/min/1.73m²</text>
+      <text class="egfr-note">（CKD-EPI 2021 公式估算，基于Scr和年龄）</text>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text>⚠️ 本结果仅用于辅助参考，不构成医疗建议。所有用药决策必须由执业医师制定。</text>
+  </view>
+</view>

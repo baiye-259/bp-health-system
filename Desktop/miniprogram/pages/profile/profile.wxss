@@ -1,0 +1,58 @@
+/* 我的页 */
+@import '../assess/assess.wxss';
+
+/* 分级表 */
+.classify-table {
+  margin-top: 12rpx;
+}
+
+.classify-row {
+  display: flex; align-items: center; padding: 14rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.classify-header {
+  border-bottom: 2rpx solid #ECF0F1;
+}
+
+.classify-header text {
+  font-size: 22rpx; color: #95A5A6; font-weight: 700;
+}
+
+.cl-label { width: 180rpx; font-size: 26rpx; color: #2C3E50; }
+
+.cl-sbp { width: 160rpx; font-size: 26rpx; color: #2C3E50; text-align: center; }
+
+.cl-dbp { flex: 1; font-size: 26rpx; color: #2C3E50; text-align: center; }
+
+.warn-row .cl-label { color: #E74C3C; font-weight: 600; }
+
+/* 记录列表 */
+.card-header {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.clear-btn { font-size: 24rpx; color: #E74C3C; padding: 8rpx 16rpx; }
+
+.record-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24rpx 0; border-bottom: 1rpx solid #F5F5F5;
+}
+
+.record-left { display: flex; align-items: baseline; }
+
+.record-value { font-size: 36rpx; font-weight: 700; color: #2C3E50; }
+
+.record-unit { font-size: 22rpx; color: #95A5A6; margin-left: 8rpx; }
+
+.record-right { text-align: right; }
+
+.record-date { font-size: 24rpx; color: #95A5A6; display: block; margin-bottom: 6rpx; }
+
+.record-delete { padding: 6rpx 16rpx; }
+
+.record-delete text { font-size: 22rpx; color: #E74C3C; }
+
+.empty-records { text-align: center; padding: 48rpx 0; }
+
+.empty-records text { font-size: 26rpx; color: #BDC3C7; }

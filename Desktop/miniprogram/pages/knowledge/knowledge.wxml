@@ -1,0 +1,133 @@
+<!-- 高血压知识库 -->
+<view class="page">
+  <view class="title-bar">
+    <image class="title-icon" src="/images/book.png" mode="aspectFit" />
+    <text class="title-text">高血压知识库 V{{kbVersion}}</text>
+    <text class="title-sub">基于《中国高血压防治指南（2024）》· 中西医结合</text>
+  </view>
+
+  <!-- Tab切换 -->
+  <scroll-view class="tab-bar" scroll-x enable-flex>
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="*this"
+          data-index="{{index}}" bindtap="switchTab">
+      <text>{{item}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- Tab 0: 西医治疗 -->
+  <view wx:if="{{activeTab === 0}}">
+    <!-- 药物分类 -->
+    <view class="card">
+      <text class="section-title">五类一线降压药物</text>
+      <view class="drug-table">
+        <view class="drug-row-header">
+          <text class="col-class">类别</text>
+          <text class="col-drug">代表药物</text>
+          <text class="col-contra">禁忌</text>
+        </view>
+        <view class="drug-row" wx:for="{{drugClasses}}" wx:key="class">
+          <text class="col-class">{{item.class}}</text>
+          <text class="col-drug">{{item.drug}} {{item.dose}}</text>
+          <text class="col-contra">{{item.contraindications.length > 0 ? item.contraindications[0] : '无绝对禁忌'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联合方案 -->
+    <view class="card">
+      <text class="section-title">推荐联合方案</text>
+      <view class="combo-item" wx:for="{{combinations}}" wx:key="code">
+        <view class="combo-code">
+          <text>{{item.code}}</text>
+        </view>
+        <view class="combo-info">
+          <text class="combo-drugs">{{item.drugs}}</text>
+          <text class="combo-feature">{{item.feature}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 非药物治疗 -->
+    <view class="card">
+      <text class="section-title">非药物治疗及降压效果</text>
+      <view class="nonpharma-item" wx:for="{{nonPharma}}" wx:key="name">
+        <view class="np-left">
+          <text class="np-name">{{item.name}}</text>
+          <text class="np-target">{{item.target}}</text>
+        </view>
+        <text class="np-reduction">▼ {{item.reduction}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 1: 中医辨证 -->
+  <view wx:if="{{activeTab === 1}}">
+    <view class="card syndrome-card" wx:for="{{tcmSyndromes}}" wx:key="name" data-index="{{index}}" bindtap="toggleSyndrome">
+      <view class="syndrome-header">
+        <text class="syndrome-name">{{item.name}}</text>
+        <text class="syndrome-arrow">{{expandedSyndrome === index ? '▼' : '▶'}}</text>
+      </view>
+      <text class="syndrome-symptoms">{{item.symptoms}}</text>
+      <view wx:if="{{expandedSyndrome === index}}" class="syndrome-detail">
+        <view class="detail-block">
+          <text class="detail-label">主方</text>
+          <text class="detail-text">{{item.formula}}</text>
+        </view>
+        <view class="detail-block">
+          <text class="detail-label">针灸主穴</text>
+          <text class="detail-text">{{item.acupuncture.join('、')}}</text>
+        </view>
+        <view class="detail-block">
+          <text class="detail-label">手法</text>
+          <text class="detail-text">{{item.method}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 2: 康复锻炼 -->
+  <view wx:if="{{activeTab === 2}}">
+    <view class="card exercise-card" wx:for="{{exercises}}" wx:key="name">
+      <text class="exercise-name">{{item.name}}</text>
+      <text class="exercise-steps">{{item.steps}}</text>
+      <view class="exercise-meta">
+        <text class="exercise-benefit">✓ {{item.benefit}}</text>
+        <text class="exercise-caution" wx:if="{{item.caution}}">⚠ {{item.caution}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="section-title">家庭血压监测 "722 原则"</text>
+      <view class="tips-item">
+        <text class="tips-num">7</text>
+        <text class="tips-desc">{{bp722.rule7}}</text>
+      </view>
+      <view class="tips-item">
+        <text class="tips-num">2</text>
+        <text class="tips-desc">{{bp722.rule2_1}}</text>
+      </view>
+      <view class="tips-item">
+        <text class="tips-num">2</text>
+        <text class="tips-desc">{{bp722.rule2_2}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 3: FAQ -->
+  <view wx:if="{{activeTab === 3}}">
+    <view class="card faq-card" wx:for="{{faq}}" wx:key="q" data-index="{{index}}" bindtap="toggleFaq">
+      <view class="faq-header">
+        <text class="faq-q">Q{{index + 1}}: {{item.q}}</text>
+        <text class="faq-arrow">{{expandedFaq === index ? '▼' : '▶'}}</text>
+      </view>
+      <view wx:if="{{expandedFaq === index}}" class="faq-a">
+        <text>{{item.a}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text>知识库版本 3.0 · 仅供辅助参考，不可替代执业医师判断</text>
+  </view>
+</view>

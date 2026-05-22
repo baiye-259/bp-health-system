@@ -1,0 +1,155 @@
+<!-- 心血管风险评估 -->
+<view class="page">
+  <!-- 标题栏 -->
+  <view class="title-bar">
+    <image class="title-icon" src="/images/shield.png" mode="aspectFit" />
+    <text class="title-text">心血管风险评估</text>
+    <text class="title-sub">基于《中国高血压防治指南（2024）》</text>
+  </view>
+
+  <!-- 快速预设 -->
+  <view class="preset-bar">
+    <text class="preset-label">快速演示：</text>
+    <view class="preset-btn" data-preset="low" bindtap="usePreset">
+      <text>低危示例</text>
+    </view>
+    <view class="preset-btn" data-preset="medium" bindtap="usePreset">
+      <text>中危示例</text>
+    </view>
+    <view class="preset-btn" data-preset="high" bindtap="usePreset">
+      <text>高危示例</text>
+    </view>
+  </view>
+
+  <!-- 输入表单 -->
+  <view class="card form-card">
+    <text class="section-title">血压测量值</text>
+    <view class="bp-input-row">
+      <view class="bp-input-group">
+        <text class="bp-input-label">收缩压 SBP</text>
+        <view class="bp-input-wrap">
+          <input class="bp-input" type="number" placeholder="如 150" value="{{sbp}}" bindinput="onInputSbp" />
+          <text class="bp-input-unit">mmHg</text>
+        </view>
+      </view>
+      <text class="bp-input-slash">/</text>
+      <view class="bp-input-group">
+        <text class="bp-input-label">舒张压 DBP</text>
+        <view class="bp-input-wrap">
+          <input class="bp-input" type="number" placeholder="如 95" value="{{dbp}}" bindinput="onInputDbp" />
+          <text class="bp-input-unit">mmHg</text>
+        </view>
+      </view>
+    </view>
+
+    <text class="section-title sub-title">基本信息</text>
+    <view class="field-row">
+      <text class="field-label">年龄</text>
+      <input class="field-input" type="number" placeholder="输入年龄" value="{{age}}" bindinput="onInputAge" />
+    </view>
+    <view class="field-row">
+      <text class="field-label">性别</text>
+      <radio-group bindchange="onGenderChange">
+        <label class="radio-item" wx:for="{{['男', '女']}}" wx:key="*this">
+          <radio value="{{index}}" checked="{{genderIndex === index}}" color="#4A90D9" />
+          <text>{{item}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <text class="section-title sub-title">危险因素（可多选）</text>
+    <view class="checkbox-group">
+      <label class="checkbox-item">
+        <checkbox value="smoking" checked="{{smoking}}" bindtap="setData" data-key="smoking" />
+        <text>吸烟</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="diabetes" checked="{{diabetes}}" data-key="diabetes" />
+        <text>糖尿病</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="dyslipidemia" checked="{{dyslipidemia}}" data-key="dyslipidemia" />
+        <text>血脂异常</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="obesity" checked="{{obesity}}" data-key="obesity" />
+        <text>肥胖</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="familyHistory" checked="{{familyHistory}}" data-key="familyHistory" />
+        <text>早发CVD家族史</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="cvd" checked="{{cvd}}" data-key="cvd" />
+        <text>已确诊冠心病/CVD</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="ckd" checked="{{ckd}}" data-key="ckd" />
+        <text>已确诊CKD</text>
+      </label>
+      <label class="checkbox-item">
+        <checkbox value="tod" checked="{{tod}}" data-key="tod" />
+        <text>靶器官损害(HMOD)</text>
+      </label>
+    </view>
+
+    <button class="btn-primary" bindtap="doAssess">开始评估</button>
+    <button class="btn-reset" bindtap="reset" wx:if="{{showResult}}">重置</button>
+  </view>
+
+  <!-- 评估结果 -->
+  <view class="result-section" wx:if="{{showResult && result}}">
+    <!-- 风险等级大卡片 -->
+    <view class="result-card result-{{result.riskColor}}">
+      <text class="result-level-label">心血管风险等级</text>
+      <text class="result-level-value">{{result.riskLevel}}</text>
+      <text class="result-level-sub">血压 {{result.bpValue}} mmHg · {{result.bpLabel}}</text>
+    </view>
+
+    <!-- 详细指标 -->
+    <view class="card result-detail">
+      <text class="section-title">评估详情</text>
+      <view class="detail-row">
+        <text class="detail-label">血压分级</text>
+        <text class="detail-value">{{result.bpLabel}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">危险因素计数</text>
+        <text class="detail-value">{{result.riskFactorCount}} 个 {{result.riskFactors.length > 0 ? '(' + result.riskFactors.join('、') + ')' : ''}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">合并临床疾病</text>
+        <text class="detail-value">{{result.clinicalDisease.cvd || result.clinicalDisease.ckd || result.clinicalDisease.diabetes ? '是' : '无'}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">靶器官损害</text>
+        <text class="detail-value">{{result.hasTargetOrganDamage ? '有' : '无'}}</text>
+      </view>
+    </view>
+
+    <!-- 管理层级 -->
+    <view class="card result-mgmt">
+      <text class="section-title">管理层级</text>
+      <view class="mgmt-item">
+        <text class="mgmt-label">启动药物</text>
+        <text class="mgmt-text">{{result.drugStart}}</text>
+      </view>
+      <view class="mgmt-item">
+        <text class="mgmt-label">血压目标</text>
+        <text class="mgmt-text highlight">{{result.bpTarget}}</text>
+      </view>
+      <view class="mgmt-item">
+        <text class="mgmt-label">随访频率</text>
+        <text class="mgmt-text">{{result.followUp}}</text>
+      </view>
+      <view class="mgmt-item">
+        <text class="mgmt-label">管理要点</text>
+        <text class="mgmt-text">{{result.management}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text>{{result.disclaimer || '本结果仅用于辅助健康管理参考，不构成医疗建议。'}}</text>
+  </view>
+</view>

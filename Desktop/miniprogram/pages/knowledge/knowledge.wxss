@@ -1,0 +1,123 @@
+/* 知识库页 */
+@import '../assess/assess.wxss';
+
+.kb-version { font-size: 22rpx; }
+
+/* Tab */
+.tab-bar {
+  display: flex; white-space: nowrap; padding: 0 24rpx; margin-bottom: 16rpx;
+}
+
+.tab-item {
+  display: inline-block; padding: 16rpx 32rpx; margin-right: 16rpx;
+  border-radius: 32rpx; background: #fff; font-size: 26rpx;
+  color: #7F8C8D; transition: all 0.2s;
+}
+
+.tab-item.active { background: #4A90D9; color: #fff; font-weight: 600; }
+
+/* 药物表格 */
+.drug-table { margin-top: 12rpx; }
+
+.drug-row-header, .drug-row {
+  display: flex; align-items: flex-start; padding: 14rpx 0;
+}
+
+.drug-row-header { border-bottom: 2rpx solid #ECF0F1; }
+
+.drug-row { border-bottom: 1rpx solid #F5F5F5; }
+
+.col-class  { width: 100rpx; font-size: 24rpx; color: #4A90D9; font-weight: 700; }
+.col-drug   { flex: 1; font-size: 24rpx; color: #2C3E50; }
+.col-contra { width: 200rpx; font-size: 22rpx; color: #E74C3C; text-align: right; }
+
+.drug-row-header .col-class,
+.drug-row-header .col-drug,
+.drug-row-header .col-contra { color: #95A5A6; font-size: 22rpx; font-weight: 700; }
+
+/* 联合方案 */
+.combo-item {
+  display: flex; align-items: flex-start; padding: 16rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.combo-code {
+  width: 100rpx; height: 60rpx; background: #E8F0FE; border-radius: 12rpx;
+  display: flex; align-items: center; justify-content: center; margin-right: 20rpx;
+}
+
+.combo-code text { font-size: 22rpx; color: #4A90D9; font-weight: 700; }
+
+.combo-info { flex: 1; }
+
+.combo-drugs { font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 4rpx; }
+
+.combo-feature { font-size: 24rpx; color: #95A5A6; }
+
+/* 非药物治疗 */
+.nonpharma-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18rpx 0; border-bottom: 1rpx solid #F5F5F5;
+}
+
+.np-name { font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 2rpx; }
+
+.np-target { font-size: 22rpx; color: #95A5A6; }
+
+.np-reduction { font-size: 28rpx; font-weight: 700; color: #27AE60; }
+
+/* 中医证型 */
+.syndrome-card { margin: 0 24rpx 16rpx; }
+
+.syndrome-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+
+.syndrome-name { font-size: 32rpx; font-weight: 700; color: #2C3E50; }
+
+.syndrome-arrow { font-size: 24rpx; color: #95A5A6; }
+
+.syndrome-symptoms { font-size: 26rpx; color: #7F8C8D; line-height: 1.6; }
+
+.syndrome-detail { margin-top: 20rpx; padding-top: 20rpx; border-top: 1rpx solid #ECF0F1; }
+
+.detail-block { margin-bottom: 16rpx; }
+
+.detail-label { font-size: 22rpx; color: #4A90D9; font-weight: 700; margin-bottom: 4rpx; display: block; }
+
+.detail-text { font-size: 26rpx; color: #2C3E50; line-height: 1.6; }
+
+/* 锻炼 */
+.exercise-card { margin: 0 24rpx 16rpx; }
+
+.exercise-name { font-size: 32rpx; font-weight: 700; color: #2C3E50; margin-bottom: 12rpx; display: block; }
+
+.exercise-steps { font-size: 26rpx; color: #555; line-height: 1.8; margin-bottom: 16rpx; display: block; }
+
+.exercise-meta { border-top: 1rpx solid #ECF0F1; padding-top: 12rpx; }
+
+.exercise-benefit { font-size: 24rpx; color: #27AE60; display: block; margin-bottom: 6rpx; }
+
+.exercise-caution { font-size: 24rpx; color: #F39C12; display: block; }
+
+/* 722 tips */
+.tips-item { display: flex; align-items: flex-start; padding: 16rpx 0; }
+
+.tips-num {
+  width: 56rpx; height: 56rpx; border-radius: 28rpx; background: #4A90D9;
+  color: #fff; font-size: 28rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin-right: 20rpx; flex-shrink: 0;
+}
+
+.tips-desc { flex: 1; font-size: 26rpx; color: #2C3E50; line-height: 1.6; }
+
+/* FAQ */
+.faq-card { margin: 0 24rpx 12rpx; }
+
+.faq-header { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.faq-q { flex: 1; font-size: 28rpx; font-weight: 600; color: #2C3E50; line-height: 1.5; }
+
+.faq-arrow { font-size: 24rpx; color: #95A5A6; margin-left: 16rpx; }
+
+.faq-a { margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid #ECF0F1; }
+
+.faq-a text { font-size: 26rpx; color: #555; line-height: 1.8; }

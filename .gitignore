@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Personal / non-project files
+AppData/
+Contacts/
+Cookies/
+Documents/
+Downloads/
+Favorites/
+Links/
+Music/
+OneDrive/
+Pictures/
+Saved Games/
+Searches/
+Videos/
+NTUSER.DAT*
+ntuser.*
+*.lock
+
+# Node (if any)
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# Vercel
+.vercel/
+
+# WeChat Mini Program dev cache
+miniprogram/.tea/

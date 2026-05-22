@@ -1,0 +1,128 @@
+<!-- 首页：血压健康概览 -->
+<view class="page">
+  <!-- 顶部状态栏 -->
+  <view class="header">
+    <view class="header-top">
+      <text class="header-title">我的血压健康</text>
+    </view>
+    <text class="header-date">{{currentDate}}</text>
+  </view>
+
+  <!-- 血压主卡片 -->
+  <view class="bp-card">
+    <view class="bp-card-header">
+      <view class="bp-label-row">
+        <image class="bp-icon" src="/images/heart.png" mode="aspectFit" />
+        <text class="bp-label">今日血压</text>
+      </view>
+      <view class="risk-badge tag-{{riskColor}}" wx:if="{{riskLevel}}">
+        <text>{{riskLevel}}，{{riskLevel === '极高位' || riskLevel === '高危' ? '重点管理' : '定期随访'}}</text>
+      </view>
+    </view>
+    <view class="bp-value-row" wx:if="{{latestBp}}">
+      <text class="bp-value">{{latestBp.sbp}}/{{latestBp.dbp}}</text>
+      <text class="bp-unit">mmHg</text>
+    </view>
+    <view class="bp-empty" wx:else>
+      <text class="bp-empty-text">点击下方"记血压"开始记录</text>
+    </view>
+    <view class="bp-time" wx:if="{{latestBp}}">
+      <text>测量时间：{{latestBp.time}}  {{latestBp.date}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="showBpInput">
+      <view class="action-icon-wrap icon-blue">
+        <image class="action-icon" src="/images/edit.png" mode="aspectFit" />
+      </view>
+      <text class="action-label">记血压</text>
+    </view>
+    <view class="action-item" bindtap="goAssess">
+      <view class="action-icon-wrap icon-orange">
+        <image class="action-icon" src="/images/shield.png" mode="aspectFit" />
+      </view>
+      <text class="action-label">评风险</text>
+    </view>
+    <view class="action-item" bindtap="goMedicine">
+      <view class="action-icon-wrap icon-green">
+        <image class="action-icon" src="/images/pill.png" mode="aspectFit" />
+      </view>
+      <text class="action-label">问用药</text>
+    </view>
+  </view>
+
+  <!-- 今日用药 -->
+  <view class="info-card" bindtap="goMedicine">
+    <view class="info-row">
+      <view class="info-left">
+        <image class="info-icon" src="/images/clock.png" mode="aspectFit" />
+        <text class="info-title">今日用药</text>
+      </view>
+      <view class="info-right">
+        <text class="info-count">{{medicationCount.taken}}/{{medicationCount.total}} 已服</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下次随访 -->
+  <view class="info-card">
+    <view class="info-row">
+      <view class="info-left">
+        <image class="info-icon" src="/images/calendar.png" mode="aspectFit" />
+        <text class="info-title">下次随访建议</text>
+      </view>
+      <view class="info-right">
+        <text class="info-sub" wx:if="{{riskLevel}}">{{riskLevel}}：建议定期随访</text>
+        <text class="info-sub" wx:else>记录血压后评估</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 722测量提示 -->
+  <view class="tips-card">
+    <view class="tips-header">
+      <text class="tips-title">家庭血压监测 "722 原则"</text>
+    </view>
+    <view class="tips-content">
+      <text class="tips-text">• 连续测 <text class="bold">7</text> 天（初诊/调药期）\n• 每天 <text class="bold">2</text> 个时段（早晨服药前 + 睡前）\n• 每时段测 <text class="bold">2</text> 次，间隔1-2分钟取均值</text>
+    </view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    <text>{{disclaimer}}</text>
+  </view>
+</view>
+
+<!-- 血压输入弹窗 -->
+<view class="modal-mask" wx:if="{{showInput}}" bindtap="hideBpInput"></view>
+<view class="modal-popup" wx:if="{{showInput}}">
+  <view class="modal-header">
+    <text class="modal-title">记录血压</text>
+    <view class="modal-close" bindtap="hideBpInput">
+      <text>✕</text>
+    </view>
+  </view>
+  <view class="modal-body">
+    <view class="input-row">
+      <view class="input-group">
+        <text class="input-label">收缩压 (SBP)</text>
+        <view class="input-wrap">
+          <input class="bp-input" type="number" placeholder="如 128" value="{{inputSbp}}" bindinput="onSbpInput" focus />
+          <text class="input-unit">mmHg</text>
+        </view>
+      </view>
+      <view class="input-divider">/</view>
+      <view class="input-group">
+        <text class="input-label">舒张压 (DBP)</text>
+        <view class="input-wrap">
+          <input class="bp-input" type="number" placeholder="如 82" value="{{inputDbp}}" bindinput="onDbpInput" />
+          <text class="input-unit">mmHg</text>
+        </view>
+      </view>
+    </view>
+    <button class="btn-record" bindtap="recordBp">确认记录</button>
+  </view>
+</view>
